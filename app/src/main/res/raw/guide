@@ -1,0 +1,26 @@
+To login, enter your information and click 'Login'. You must register before logging in.
+
+In order to register, click 'Register' and fill your information according to the requirements.
+If you register as a teacher - select the switch called 'I'm a teacher'.
+Click 'Next' and fill the next required information. Then click 'Register'.
+
+Requirements:
+ID: digits only, 9/10 characters.
+Name: only letters and spaces allowed, at least 2 letters
+Password: only english letters and digits allowed, 7 characters minimum
+Phone: must start with 0 and 9/10 chars length, or start with +972 and 13 chars length
+Email: must contain @ and a dot after it
+Subject: must contain a name and a level. If needed a specific level - choose 'Other' and enter level.
+
+To change your users information, press 'Change user info' in menu of user profile.
+To go change more of your info, press the 'next' button.
+To save your info, you must press the button 'Save changes' on the second screen of user information.
+
+To change the subjects you teach as a teacher, press 'Teacher settings' in menu of user profile.
+
+To search for teachers as a student, press 'Search'.
+You can sort teachers by name, sibject, level, and price.
+Press on teacher to request a lesosn.
+
+View your notifications in 'Notifications panel' in menu of user profile.
+View your schedule in 'My schedule' in menu of user profile.

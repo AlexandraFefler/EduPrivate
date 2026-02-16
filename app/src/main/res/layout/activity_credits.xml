@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Credits"
+    android:background="@drawable/mainbackground">
+
+    <Button
+        android:id="@+id/btnEmail"
+        android:layout_width="262dp"
+        android:layout_height="97dp"
+        android:backgroundTint="#F43737"
+        android:fontFamily="@font/comfortaabold"
+        android:text="email the developer"
+        android:textAllCaps="false"
+        android:textColor="#CDDAFB"
+        android:textSize="25dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.894" />
+
+    <Button
+        android:id="@+id/btnSms"
+        android:layout_width="262dp"
+        android:layout_height="97dp"
+        android:backgroundTint="#F43737"
+        android:fontFamily="@font/comfortaabold"
+        android:text="sms the developer"
+        android:textAllCaps="false"
+        android:textColor="#CDDAFB"
+        android:textSize="25dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.696" />
+
+    <ScrollView
+        android:layout_width="275dp"
+        android:layout_height="214dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.347">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textView9"
+                android:layout_width="307dp"
+                android:layout_height="223dp"
+                android:background="#41CDDAFB"
+                android:fontFamily="@font/comfortaabold"
+                android:text="Code and design by Alexandra Fefler, with the help of Victoria Shamagov
+                \n\nUsed font: 'Comfortaa' by Johan Aakerlund"
+                android:textColor="#CDDAFB"
+                android:textSize="25dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/textView8"
+        android:layout_width="306dp"
+        android:layout_height="67dp"
+        android:fontFamily="@font/comfortaabold"
+        android:text="Credits"
+        android:textColor="#CDDAFB"
+        android:textSize="45dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.409"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.137" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

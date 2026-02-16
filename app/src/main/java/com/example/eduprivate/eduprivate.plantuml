@@ -1,0 +1,744 @@
+@startuml
+
+title __EDUPRIVATE's Class Diagram__\n
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Credits {
+        ~ SEND_SMS_PERMISSION_REQUEST_CODE : int
+        ~ adr : String
+        ~ br : BufferedReader
+        ~ btnEmail : Button
+        ~ btnSms : Button
+        ~ is : InputStream
+        ~ isr : InputStreamReader
+        ~ phoneNum : String
+        ~ smsMsg : String
+        ~ sub : String
+        ~ text : String
+        ~ tv : TextView
+        + onClick()
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - checkPermission()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.DBHelper {
+        {static} + ADDRESS : String
+        {static} + DATABASE_NAME : String
+        {static} + DATABASE_VERSION : int
+        {static} + EMAIL : String
+        {static} + EXPERIENCE : String
+        {static} + EXTRACOMMENTS : String
+        {static} + FRIDAY : String
+        {static} + ID : String
+        {static} + IDOWNER : String
+        {static} + IDRECEIVER : String
+        {static} + ISACTIVE : String
+        {static} + ISTEACHER : String
+        {static} + LESSONDAY : String
+        {static} + LESSONHOUR : String
+        {static} + LESSONSUBJECT : String
+        {static} + MONDAY : String
+        {static} + NAME : String
+        {static} + NOTIFICATIONTEXT : String
+        {static} + NOTIFICATIONTYPE : String
+        {static} + OTHERID : String
+        {static} + OTHERPASS : String
+        {static} + PASSOWNER : String
+        {static} + PASSRECEIVER : String
+        {static} + PASSWORD : String
+        {static} + PHONE : String
+        {static} + PIC : String
+        {static} + PRICE : String
+        {static} + SATURDAY : String
+        + SQL_Create1 : String
+        + SQL_Create2 : String
+        + SQL_Create3 : String
+        + SQL_Create4 : String
+        + SQL_Delete1 : String
+        + SQL_Delete2 : String
+        + SQL_Delete3 : String
+        + SQL_Delete4 : String
+        {static} + SUNDAY : String
+        {static} + TABLE_ALL_USERS : String
+        {static} + TABLE_NOTIFICATIONS : String
+        {static} + TABLE_SCHEDULES : String
+        {static} + TABLE_TEACHERS : String
+        {static} + TEACHINGSUBJECTS : String
+        {static} + THURSDAY : String
+        {static} + TUESDAY : String
+        {static} + WEDNESDAY : String
+        + DBHelper()
+        + onCreate()
+        + onUpgrade()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Guide {
+        ~ br : BufferedReader
+        ~ is : InputStream
+        ~ isr : InputStreamReader
+        ~ tv : TextView
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Lesson {
+        - day : String
+        - startHour : String
+        - studentID : String
+        - studentPass : String
+        - subjectLevel : String
+        - subjectName : String
+        - teacherID : String
+        - teacherPass : String
+        + Lesson()
+        + getDay()
+        + getStartHour()
+        + getStudentID()
+        + getStudentPass()
+        + getSubjectLevel()
+        + getSubjectName()
+        + getTeacherID()
+        + getTeacherPass()
+        + setDay()
+        + setStartHour()
+        + setStudentID()
+        + setStudentPass()
+        + setSubjectLevel()
+        + setSubjectName()
+        + setTeacherID()
+        + setTeacherPass()
+        + toString()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.LessonAdapter {
+        ~ hourOfLesson : String
+        ~ nameOfDay : String
+        ~ sqdb : SQLiteDatabase
+        ~ sqdb2 : SQLiteDatabase
+        ~ str : String
+        ~ studentInfo : String
+        ~ teacherInfo : String
+        - context : Context
+        - layout : int
+        - list : ArrayList<Lesson>
+        + LessonAdapter()
+        + getView()
+        - getNewDaySchedule()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Loading {
+        ~ handler : Handler
+        ~ iv : ImageView
+        # onCreate()
+        # onResume()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.MainActivity {
+        ~ btnLogin : Button
+        ~ btnRegister : Button
+        ~ btnShowPassword : Button
+        ~ etID : EditText
+        ~ etPassword : EditText
+        ~ sqdb : SQLiteDatabase
+        ~ wifiFilter : IntentFilter
+        + onClick()
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - userExists()
+        - userIsTeacher()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.NotifAdapter {
+        ~ hourOfLesson : String
+        ~ hourTaken : Boolean
+        ~ nameOfDay : String
+        ~ sqdb2 : SQLiteDatabase
+        ~ str : String
+        - context : Context
+        - layout : int
+        - list : ArrayList<Notification>
+        + NotifAdapter()
+        + getView()
+        - getNewDaySchedule()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.NotifService {
+        + NotifService()
+        + onBind()
+        + onCreate()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Notification {
+        - idReceiver : String
+        - isActive : boolean
+        - lessonDay : String
+        - lessonHour : String
+        - lessonSubject : String
+        - notificationText : String
+        - notificationType : String
+        - otherId : String
+        - otherPass : String
+        - passReceiver : String
+        + Notification()
+        + getIdReceiver()
+        + getIsActive()
+        + getLessonDay()
+        + getLessonHour()
+        + getLessonSubject()
+        + getNotificationText()
+        + getNotificationType()
+        + getOtherId()
+        + getOtherPass()
+        + getPassReceiver()
+        + setIdReceiver()
+        + setIsActive()
+        + setLessonDay()
+        + setLessonHour()
+        + setLessonSubject()
+        + setNotificationText()
+        + setNotificationType()
+        + setOtherId()
+        + setOtherPass()
+        + setPassReceiver()
+        + toString()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.NotificationsPanel {
+        ~ handler : Handler
+        ~ lvNotifs : ListView
+        ~ notifsAL : ArrayList<Notification>
+        ~ refresh : Runnable
+        ~ sqdb : SQLiteDatabase
+        ~ userID : String
+        ~ userPass : String
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showNotifs()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.NotifsAndSchedulesLists {
+        ~ adapterNotifs : ArrayAdapter<Notification>
+        ~ adapterSchedules : ArrayAdapter<Schedule>
+        ~ lvNotifs : ListView
+        ~ lvSchedules : ListView
+        ~ notifsAL : ArrayList<Notification>
+        ~ schedulesAL : ArrayList<Schedule>
+        ~ sqdb : SQLiteDatabase
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showNotifs()
+        - showSchedules()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Registration {
+        {static} + REQUEST_ID_MULTIPLE_PERMISSIONS : int
+        ~ actvAddress : AutoCompleteTextView
+        ~ addresses : String[]
+        ~ basicInfoArr : ArrayList<String>
+        ~ btnCamera : Button
+        ~ btnGallery : Button
+        ~ btnNext : Button
+        ~ btnShowPassword : Button
+        ~ displayedImage : Uri
+        ~ etEmail : EditText
+        ~ etID : EditText
+        ~ etName : EditText
+        ~ etPass : EditText
+        ~ etPhone : EditText
+        ~ isSettings : boolean
+        ~ isTeacher : boolean
+        ~ ivPfp : ImageView
+        ~ oldUserID : String
+        ~ oldUserPass : String
+        ~ sqdb : SQLiteDatabase
+        ~ swIsTeacher : Switch
+        ~ tvTitle : TextView
+        ~ userID : String
+        ~ userPass : String
+        + addressCheck()
+        {static} + checkAndRequestPermissions()
+        + countCharInString()
+        + emailCheck()
+        + getImageUri()
+        + isEnglishLetter()
+        + onClick()
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        + onRequestPermissionsResult()
+        + passwordCheck()
+        + phoneCheck()
+        # onActivityResult()
+        # onCreate()
+        - check()
+        - checkPermission()
+        - chooseImage()
+        - idCheck()
+        - nameCheck()
+        - showExistingUserData()
+        - userExists()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.RegistrationStudent {
+        ~ btnInsert : Button
+        ~ etExtraComments : EditText
+        ~ infoBasic : ArrayList
+        ~ isSettings : boolean
+        ~ isTeacher : boolean
+        ~ oldStudentID : String
+        ~ oldStudentPass : String
+        ~ regCounter : int
+        ~ sqdb : SQLiteDatabase
+        ~ tvTitle : TextView
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - UpdateData()
+        - insertData()
+        - showExistingStudentData()
+        - userExists()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.RegistrationTeacher {
+        ~ adapterLevels : ArrayAdapter<String>
+        ~ allLevels : ArrayList<String>
+        ~ allSubjects : String
+        ~ btnAddSubject : Button
+        ~ btnInsert : Button
+        ~ etExperience : EditText
+        ~ etExtraComments : EditText
+        ~ etOtherLevel : EditText
+        ~ etPrice : EditText
+        ~ etSubjectName : EditText
+        ~ infoBasic : ArrayList
+        ~ isSettings : boolean
+        ~ isTeacher : boolean
+        ~ oldTeacherID : String
+        ~ oldTeacherPass : String
+        ~ regCounter : int
+        ~ spLevels : Spinner
+        ~ sqdb : SQLiteDatabase
+        ~ studyLevel : String
+        ~ tvTitle : TextView
+        + onCreateOptionsMenu()
+        + onItemSelected()
+        + onNothingSelected()
+        + onOptionsItemSelected()
+        # onCreate()
+        - UpdateData()
+        - checkSubject()
+        - insertData()
+        - showExistingTeacherData()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.RequestLesson {
+        ~ adapterDays : ArrayAdapter<String>
+        ~ adapterHours : ArrayAdapter<String>
+        ~ adapterSubjects : ArrayAdapter<String>
+        ~ allDays : ArrayList<String>
+        ~ allHours : ArrayList<String>
+        ~ allSubjects : ArrayList<String>
+        ~ btnSendRequest : Button
+        ~ selectedDay : String
+        ~ selectedHour : String
+        ~ selectedSubject : String
+        ~ spDays : Spinner
+        ~ spHours : Spinner
+        ~ spSubjects : Spinner
+        ~ sqdb : SQLiteDatabase
+        ~ studentID : String
+        ~ studentPass : String
+        ~ subject : String
+        ~ teacherID : String
+        ~ teacherPass : String
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - fillAllSubjects()
+        - getUserContactInfo()
+        - getUserName()
+        - sendStudentNotif()
+        - sendTeacherNotif()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Schedule {
+        - friday : String
+        - idOwner : String
+        - monday : String
+        - passOwner : String
+        - saturday : String
+        - sunday : String
+        - thursday : String
+        - tuesday : String
+        - wednesday : String
+        + Schedule()
+        + getFriday()
+        + getIdOwner()
+        + getMonday()
+        + getPassOwner()
+        + getSaturday()
+        + getSunday()
+        + getThursday()
+        + getTuesday()
+        + getWednesday()
+        + setFriday()
+        + setIdOwner()
+        + setMonday()
+        + setPassOwner()
+        + setSaturday()
+        + setSunday()
+        + setThursday()
+        + setTuesday()
+        + setWednesday()
+        + toString()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.SchedulePanel {
+        ~ allLessonsArrList : ArrayList<Lesson>
+        ~ lessonsOfTheDayArrList : ArrayList<Lesson>
+        ~ lvSchedule : ListView
+        ~ sqdb : SQLiteDatabase
+        ~ userID : String
+        ~ userPass : String
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showSchedule()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.SearchTeachers {
+        ~ adapterSubjs : ArrayAdapter<String>
+        ~ btnChpToExp : Button
+        ~ btnExpToChp : Button
+        ~ btnResetSort : Button
+        ~ btnSearchName : Button
+        ~ btnSortLvl1 : Button
+        ~ btnSortLvl10 : Button
+        ~ btnSortLvl11 : Button
+        ~ btnSortLvl12 : Button
+        ~ btnSortLvl2 : Button
+        ~ btnSortLvl3 : Button
+        ~ btnSortLvl4 : Button
+        ~ btnSortLvl5 : Button
+        ~ btnSortLvl6 : Button
+        ~ btnSortLvl7 : Button
+        ~ btnSortLvl8 : Button
+        ~ btnSortLvl9 : Button
+        ~ btnSortLvlOther : Button
+        ~ btnSortSubj : Button
+        ~ chosenSubjName : String
+        ~ etSearchName : EditText
+        ~ listArrTeachingSubjects : ArrayList<String>
+        ~ lvResults : ListView
+        ~ lvSubjsToSort : ListView
+        ~ sqdb : SQLiteDatabase
+        ~ studentID : String
+        ~ studentPass : String
+        ~ subject : String
+        ~ teachersList : ArrayList<Teacher>
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - countStrInArrayList()
+        - removeDublicates()
+        - showAllSubjects()
+        - showSortedByLevel()
+        - showSortedByName()
+        - showSortedByPrice()
+        - showSortedBySubjName()
+        - showTeachers()
+        - showUnsorted()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.StudentProfile {
+        ~ btnSearch : Button
+        ~ ivPfp : ImageView
+        ~ sqdb : SQLiteDatabase
+        ~ studentID : String
+        ~ studentPass : String
+        ~ tvAddress : TextView
+        ~ tvEmail : TextView
+        ~ tvExtraNotes : TextView
+        ~ tvHelloName : TextView
+        ~ tvID : TextView
+        ~ tvPhone : TextView
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showUserData()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.Teacher {
+        - experience : String
+        - price : int
+        - teachingsubjects : String
+        + Teacher()
+        + getExperience()
+        + getPrice()
+        + getTeachingsubjects()
+        + setExperience()
+        + setPrice()
+        + setTeachingsubjects()
+        + toString()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.TeacherAdapter {
+        - context : Context
+        - layout : int
+        - list : ArrayList<Teacher>
+        + TeacherAdapter()
+        + getView()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.TeacherProfile {
+        ~ ivPfp : ImageView
+        ~ sqdb : SQLiteDatabase
+        ~ teacherID : String
+        ~ teacherPass : String
+        ~ tvEmail : TextView
+        ~ tvExp : TextView
+        ~ tvExtraNotes : TextView
+        ~ tvHelloName : TextView
+        ~ tvID : TextView
+        ~ tvPhone : TextView
+        ~ tvPrice : TextView
+        ~ tvTeachingSubjects : TextView
+        + countCharInString()
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showUserData()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.TeacherSettings {
+        ~ adapterLevels : ArrayAdapter<String>
+        ~ adapterSubjs : ArrayAdapter<String>
+        ~ allLevels : ArrayList<String>
+        ~ btnAddNewSubj : Button
+        ~ btnReset : Button
+        ~ btnUpdSubj : Button
+        ~ etOtherSubjLvl : EditText
+        ~ etSubjName : EditText
+        ~ listArrTeachingSubjects : ArrayList<String>
+        ~ lvTeachingSubjects : ListView
+        ~ oldTS : String
+        ~ spLevels : Spinner
+        ~ sqdb : SQLiteDatabase
+        ~ studyLevel : String
+        ~ subject : String
+        ~ teacherID : String
+        ~ teacherPass : String
+        + onCreateOptionsMenu()
+        + onItemClick()
+        + onItemLongClick()
+        + onOptionsItemSelected()
+        # onCreate()
+        - checkSubject()
+        - showSubjects()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.User {
+        - address : String
+        - email : String
+        - extraComments : String
+        - id : String
+        - isTeacher : boolean
+        - name : String
+        - password : String
+        - phone : String
+        - pic : String
+        + User()
+        + getAddress()
+        + getEmail()
+        + getExtraComments()
+        + getID()
+        + getIsTeacher()
+        + getName()
+        + getPassword()
+        + getPhone()
+        + getPic()
+        + setAddress()
+        + setEmail()
+        + setExtraComments()
+        + setID()
+        + setIsTeacher()
+        + setName()
+        + setPassword()
+        + setPhone()
+        + setPic()
+        + toString()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.UsersList {
+        ~ adapterAllTeachers : ArrayAdapter<Teacher>
+        ~ adapterAllUsers : ArrayAdapter<User>
+        ~ all_teachers : ArrayList<Teacher>
+        ~ all_users : ArrayList<User>
+        ~ lvAllTeachers : ListView
+        ~ lvAllUsers : ListView
+        ~ sqdb : SQLiteDatabase
+        + onCreateOptionsMenu()
+        + onOptionsItemSelected()
+        # onCreate()
+        - showAllTeachers()
+        - showAllUsers()
+    }
+  }
+  
+
+  namespace com.example.eduprivate {
+    class com.example.eduprivate.WIFI_Receiver {
+        + isOnline()
+        + onReceive()
+    }
+  }
+  
+
+  com.example.eduprivate.Credits .up.|> android.view.View.OnClickListener
+  com.example.eduprivate.Credits -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.DBHelper -up-|> android.database.sqlite.SQLiteOpenHelper
+  com.example.eduprivate.Guide -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.LessonAdapter -up-|> android.widget.ArrayAdapter
+  com.example.eduprivate.LessonAdapter o-- com.example.eduprivate.Lesson : lesson
+  com.example.eduprivate.LessonAdapter o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.LessonAdapter o-- com.example.eduprivate.DBHelper : my_db2
+  com.example.eduprivate.Loading -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.MainActivity .up.|> android.view.View.OnClickListener
+  com.example.eduprivate.MainActivity -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.MainActivity o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.MainActivity o-- com.example.eduprivate.User : user
+  com.example.eduprivate.MainActivity o-- com.example.eduprivate.WIFI_Receiver : wifiRcvr
+  com.example.eduprivate.NotifAdapter -up-|> android.widget.ArrayAdapter
+  com.example.eduprivate.NotifAdapter o-- com.example.eduprivate.DBHelper : my_db2
+  com.example.eduprivate.NotifService -up-|> android.app.Service
+  com.example.eduprivate.NotificationsPanel -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.NotificationsPanel o-- com.example.eduprivate.NotifAdapter : adapterNotifs
+  com.example.eduprivate.NotificationsPanel o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.NotificationsPanel o-- com.example.eduprivate.Notification : notif
+  com.example.eduprivate.NotifsAndSchedulesLists -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.NotifsAndSchedulesLists o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.NotifsAndSchedulesLists o-- com.example.eduprivate.Notification : notif
+  com.example.eduprivate.NotifsAndSchedulesLists o-- com.example.eduprivate.Schedule : schedule
+  com.example.eduprivate.Registration .up.|> android.view.View.OnClickListener
+  com.example.eduprivate.Registration -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.Registration o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.RegistrationStudent -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.RegistrationStudent o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.RegistrationTeacher .up.|> android.widget.AdapterView.OnItemSelectedListener
+  com.example.eduprivate.RegistrationTeacher -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.RegistrationTeacher o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.RequestLesson -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.RequestLesson o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.SchedulePanel -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.SchedulePanel o-- com.example.eduprivate.LessonAdapter : adapterLessons
+  com.example.eduprivate.SchedulePanel o-- com.example.eduprivate.Lesson : lssn
+  com.example.eduprivate.SchedulePanel o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.SearchTeachers -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.SearchTeachers o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.SearchTeachers o-- com.example.eduprivate.Teacher : teacher
+  com.example.eduprivate.SearchTeachers o-- com.example.eduprivate.TeacherAdapter : teachersAdapter
+  com.example.eduprivate.StudentProfile -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.StudentProfile o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.Teacher -up-|> com.example.eduprivate.User
+  com.example.eduprivate.TeacherAdapter -up-|> android.widget.ArrayAdapter
+  com.example.eduprivate.TeacherProfile -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.TeacherProfile o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.TeacherSettings .up.|> android.widget.AdapterView.OnItemClickListener
+  com.example.eduprivate.TeacherSettings .up.|> android.widget.AdapterView.OnItemLongClickListener
+  com.example.eduprivate.TeacherSettings -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.TeacherSettings o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.UsersList -up-|> androidx.appcompat.app.AppCompatActivity
+  com.example.eduprivate.UsersList o-- com.example.eduprivate.DBHelper : my_db
+  com.example.eduprivate.UsersList o-- com.example.eduprivate.Teacher : teacher
+  com.example.eduprivate.UsersList o-- com.example.eduprivate.User : user
+  com.example.eduprivate.WIFI_Receiver -up-|> android.content.BroadcastReceiver
+
+
+right footer
+
+
+PlantUML diagram generated by SketchIt! (https://bitbucket.org/pmesmeur/sketch.it)
+For more information about this tool, please contact philippe.mesmeur@gmail.com
+endfooter
+
+@enduml
